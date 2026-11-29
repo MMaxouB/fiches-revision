@@ -222,7 +222,7 @@
     const onglet = (id, lib) => '<button class="tab" role="tab" data-a="onglet" data-o="' + id + '" aria-selected="' + (actif === id) + '" type="button">' + lib + "</button>";
     return '<header class="appbar"><div class="compte"><span class="ic" aria-hidden="true">' + esc(session.user.email.charAt(0).toUpperCase()) + '</span><span class="mail">' + esc(session.user.email) +
       '</span><button class="btn pet" data-a="sortir" type="button">Se déconnecter</button></div>' +
-      '<nav class="tabs" role="tablist" aria-label="Sections">' + onglet("biblio", "Bibliothèque") + onglet("nouveau", 'Nouveau<span class="long"> chapitre</span>') + (admin ? onglet("tdb", 'Tableau<span class="long"> de bord</span>') : "") + "</nav></header>";
+      '<nav class="tabs" role="tablist" aria-label="Sections">' + onglet("biblio", "Bibliothèque") + onglet("nouveau", 'Nouveau<span class="long"> chapitre</span>') + (admin ? onglet("tdb", 'Tableau<span class="long"> de bord</span>') : "") + "</nav>" + (admin ? '<a class="btn pet" style="order:3" href="../mes-quiz/">Mes quiz</a>' : "") + "</header>";
   };
   const lignequota = () => quota ? '<p class="m petit">Pages transcrites aujourd\'hui : ' + quota.utilisees + " sur " + quota.quota + ".</p>" : "";
 

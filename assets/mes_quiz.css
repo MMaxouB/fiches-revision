@@ -1,0 +1,13 @@
+/* Page « Mes quiz » : chargée après site.css, quiz.css et transcription.css. */
+.mq-tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem}
+.mq-pa{flex:none;width:36px;text-align:center;font-size:1rem}
+.row .badge{flex:none;margin:0}
+.onglets button small{color:var(--mute);margin-left:.25rem}
+#quiz .onglets button[aria-pressed=true] small{color:inherit}
+#quiz code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.92em;background:color-mix(in srgb,var(--ink) 9%,transparent);border-radius:5px;padding:.05em .3em;overflow-wrap:anywhere}
+#quiz .mq-code{margin:.6rem 0;padding:.7rem .85rem;background:var(--s1);border:1px solid var(--line);border-radius:10px;overflow-x:auto;font-weight:400;font-size:.88rem;line-height:1.45;text-align:left}
+#quiz .mq-code code{background:none;padding:0;font-size:1em;overflow-wrap:normal;white-space:pre}
+#quiz a.back{margin-top:.2rem}
+#quiz a.btn{text-decoration:none;display:inline-flex;align-items:center}
+#quiz .btn.qz-pri{max-width:100%;text-align:left}
+.qz-fb p.qz-ex{overflow-wrap:anywhere}
