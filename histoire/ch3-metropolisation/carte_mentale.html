@@ -96,6 +96,8 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .emb .core h2{font-size:1.2rem;margin:.2rem 0 .3rem}
 .emb .core p{display:none}
 @media (min-width:620px){.emb .map{grid-template-columns:1fr 1fr}}
+.b8{--c:var(--c1);--cl:var(--l1)}.b9{--c:var(--c2);--cl:var(--l2)}.b10{--c:var(--c3);--cl:var(--l3)}
+:root{--l8:var(--l1);--l9:var(--l2);--l10:var(--l3)}
 </style>
 <style id="veilleuse">@font-face{font-family:Figtree;src:url(../../assets/figtree-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @media screen{:root{--ui:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;--display:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -167,7 +169,7 @@ body{background:#fff!important;padding:0!important;font-size:10pt}
 <header class="top">
   <div>
     <h1>Chapitre 3 · La métropolisation</h1>
-    <p>Qu’est-ce qu’une ville, une métropole, et comment la métropolisation transforme-t-elle le monde ? L’essentiel à retenir, en une carte.</p>
+    <p>Qu’est-ce qu’une ville, une métropole, et comment la métropolisation transforme-t-elle le monde et la France ? L’essentiel à retenir, en une carte.</p>
   </div>
   <div class="ctl">
     <button id="rev" aria-pressed="false">Mode révision : cacher les détails</button>
@@ -266,7 +268,7 @@ var B=[
  },
  {
   "n": 4,
-  "side": "r",
+  "side": "l",
   "small": "I · B",
   "t": "Mondialisation",
   "leaves": [
@@ -290,7 +292,7 @@ var B=[
  },
  {
   "n": 5,
-  "side": "r",
+  "side": "l",
   "small": "I · B",
   "t": "Aire métropolitaine",
   "leaves": [
@@ -335,6 +337,102 @@ var B=[
     "La puissance dépend de la mise en réseau avec le monde."
    ]
   ]
+ },
+ {
+  "n": 7,
+  "side": "r",
+  "small": "II · A",
+  "t": "Villes en concurrence",
+  "leaves": [
+   [
+    "Ce qui fait la puissance",
+    "Richesses, activités et large influence sur un territoire."
+   ],
+   [
+    "Hard et soft power",
+    "Contraindre par l’économie et la politique, ou attirer sans contraindre."
+   ],
+   [
+    "Marketing territorial",
+    "Promouvoir son territoire avec les techniques de la publicité."
+   ],
+   [
+    "Terrains de concurrence",
+    "Sièges sociaux, universités, événements, tourisme, culture, écologie."
+   ]
+  ]
+ },
+ {
+  "n": 8,
+  "side": "r",
+  "small": "II · B et C",
+  "t": "Lyon et inégalités",
+  "leaves": [
+   [
+    "Recomposition urbaine",
+    "L’organisation et les fonctions des espaces d’une ville se transforment."
+   ],
+   [
+    "Lyon polycentrique",
+    "Plusieurs centralités : Part-Dieu, Confluence, Gratte-Ciel."
+   ],
+   [
+    "Villes fragmentées",
+    "Une forte séparation spatiale entre les classes sociales."
+   ],
+   [
+    "Gentrification",
+    "Un espace populaire s’embourgeoise : habitat, commerces, espace public."
+   ]
+  ]
+ },
+ {
+  "n": 9,
+  "side": "r",
+  "small": "III · A",
+  "t": "La France métropolisée",
+  "leaves": [
+   [
+    "Une France urbaine",
+    "Plus de 9 habitants sur 10 vivent dans une aire urbaine."
+   ],
+   [
+    "Les dix premières",
+    "Les 10 principales aires urbaines concentrent 36 % de la population."
+   ],
+   [
+    "Décentralisation",
+    "En 1982, l’État transfère des pouvoirs aux collectivités territoriales."
+   ],
+   [
+    "Des dynamiques inégales",
+    "Surtout au Sud et à l’Ouest ; Nord et Est moins attractifs."
+   ]
+  ]
+ },
+ {
+  "n": 10,
+  "side": "r",
+  "small": "III · B",
+  "t": "Paris, la primauté",
+  "leaves": [
+   [
+    "Première ville de France",
+    "Capitale : habitants, tourisme, économie, culture."
+   ],
+   [
+    "Un HUB connecté",
+    "Gares TGV, aéroports CDG et Orly, périphérique et autoroutes."
+   ],
+   [
+    "Un rayonnement mondial",
+    "Pouvoir politique, affaires, monuments, mode, JO de 2024."
+   ],
+   [
+    "Le « désert français »",
+    "L’Île-de-France pèse lourd : M. Gravier dénonce ce déséquilibre."
+   ]
+  ]
  }
 ];
 var DET={
@@ -361,7 +459,23 @@ var DET={
  "Mégapole": "Une mégapole est une ville de plus de 10 millions d’habitants. Le cours en compte 31 dans le monde. Exemple de mégapole récente : Lagos, au Nigeria.",
  "Mégalopole": "Une mégalopole est une vaste région urbaine qui concentre des métropoles reliées entre elles, avec un rayonnement mondial.",
  "Exemples": "Mégalopoles : européenne, de Londres à Milan (Bruxelles, Paris, Francfort) ; japonaise, de Tokyo à Nagoya et Kobe ; états-unienne, sur la côte est (Boston, New York, Washington). En formation : au Brésil autour de São Paulo, et en Chine dans le delta de la rivière des Perles.",
- "Archipel mégalopolitain": "Les métropoles les plus puissantes disposent d’infrastructures et de hubs de transport ; elles organisent l’essentiel des flux planétaires (informations, capitaux…). Leur puissance dépend de leur capacité à se mettre en réseau avec le monde : elles forment un archipel mégalopolitain, qui revendique une place centrale dans la gouvernance du monde, notamment avec le réseau C40 (écrit « Cities 40 » dans le cours †), réseau mondial de maires contre le changement climatique.\nCes villes sont en concurrence pour attirer travailleurs qualifiés, étudiants et cadres ; elles attirent aussi des travailleurs pauvres (éboueurs, caissiers…) qui contribuent à leur fonctionnement."
+ "Archipel mégalopolitain": "Les métropoles les plus puissantes disposent d’infrastructures et de hubs de transport ; elles organisent l’essentiel des flux planétaires (informations, capitaux…). Leur puissance dépend de leur capacité à se mettre en réseau avec le monde : elles forment un archipel mégalopolitain, qui revendique une place centrale dans la gouvernance du monde, notamment avec le réseau C40 (écrit « Cities 40 » dans le cours †), réseau mondial de maires contre le changement climatique.\nCes villes sont en concurrence pour attirer travailleurs qualifiés, étudiants et cadres ; elles attirent aussi des travailleurs pauvres (éboueurs, caissiers…) qui contribuent à leur fonctionnement.",
+ "Ce qui fait la puissance": "Une métropole est puissante parce qu’elle concentre des richesses et des activités, et qu’elle a une large influence sur un territoire. Son attractivité repose sur des acteurs (élus, citoyens, urbanistes…) qui ont des objectifs et des moyens différents, mais qui doivent travailler ensemble pour développer leurs territoires.\nLes villes polarisent les territoires et créent des disparités : Saint-Étienne polarise la région de la Loire tout en étant concurrencée par Lyon. À l’échelle nationale, la métropolisation a une influence sur l’organisation spatiale des pays, au Brésil par exemple.",
+ "Hard et soft power": "Les métropoles utilisent deux formes de pouvoir complémentaires.\nLe hard power repose sur des moyens de contrainte, économiques ou politiques, qui vont imposer un aménagement sur un territoire.\nLe soft power est la capacité à influencer et à attirer sans contraindre, grâce à la culture, aux événements, au tourisme.",
+ "Marketing territorial": "Les métropoles sont concurrentes et utilisent le marketing territorial : la manière dont les pouvoirs publics emploient des techniques de la publicité et de la communication, souvent issues des entreprises, pour promouvoir leurs territoires.",
+ "Terrains de concurrence": "Les grands sièges sociaux : à Rome, la FAO (organisation des Nations unies pour l’alimentation et l’agriculture) attire des spécialistes.\nLes universités et les laboratoires : à Lyon, l’école de géo ou Sanofi.\nLes événements organisés, comme les JO de Paris 2024 ; le tourisme et la culture.\nLa distinction écologique compte aussi, avec les COP.\nCes villes cherchent à attirer travailleurs qualifiés, étudiants et cadres.",
+ "Recomposition urbaine": "La recomposition urbaine est la transformation de l’organisation et des fonctions des espaces d’une ville. Les métropoles sont en mutation : on parle de la recomposition des espaces intra-métropolitains.",
+ "Lyon polycentrique": "Lyon est une métropole polycentrique, organisée autour de plusieurs pôles ou centralités. Les projets recomposent la ville pour améliorer le cadre de vie : végétalisation, essor des mobilités douces, mixité fonctionnelle et sociale.\nPart-Dieu (à l’est, 3ᵉ arrondissement) : quartier des affaires, sièges d’entreprises et banques, bureaux, auditorium et bibliothèque municipale ; agrandissement de la gare, pistes cyclables, parc ; gare TGV, métro, tram, bus, vélos : c’est un HUB.\nGratte-Ciel (est de Lyon) : locaux économiques, commerces, théâtre (TNP) ; doublement des établissements scolaires, création d’un gymnase ; tram T6, bus, pistes cyclables.\nConfluence (au centre, entre Rhône et Saône, Lyon 2) : 25 000 emplois, centre commercial, grandes entreprises, patinoire, musée, la Sucrière ; réhabilitation de friches industrielles ; Navigône, pôle multimodal, gare TGV.\nSur la carte « Lyon, une métropole en mutation » : ville centre, banlieue, espace périurbain, espace rural sous influence, vallée de la chimie et principaux axes de transport ; étalement urbain (périurbanisation) et nouvelles centralités, la Part-Dieu comme HUB, la Presqu’île et Confluence comme nouveau cœur de ville festif et commercial, des pôles économiques et les aéroports ; quartiers aisés, quartiers populaires et gentrification.",
+ "Villes fragmentées": "Les métropoles sont des villes fragmentées, avec une séparation spatiale importante entre les classes sociales. Des inégalités socio-spatiales s’opèrent partout dans le monde, à Dubaï par exemple.",
+ "Gentrification": "La gentrification est une forme d’embourgeoisement d’un espace populaire, qui passe par la transformation de l’habitat, des commerces et de l’espace public. C’est un processus d’appropriation d’un espace populaire par des groupes sociaux généralement issus de classes supérieures.",
+ "Une France urbaine": "En France, plus de 9 habitants sur 10 vivent dans une aire urbaine.",
+ "Les dix premières": "Les 10 principales aires urbaines concentrent 36 % de la population française.",
+ "Décentralisation": "Le rayonnement des métropoles françaises est renforcé par les lois de décentralisation (1982). La décentralisation est un processus de transfert des pouvoirs et des compétences de l’État aux collectivités territoriales, sur l’éducation et l’aménagement des territoires.",
+ "Des dynamiques inégales": "Les dynamiques de la métropolisation sont inégales en France : elles sont surtout concentrées au Sud et à l’Ouest. Les métropoles du Nord et de l’Est sont moins attractives.",
+ "Première ville de France": "La métropolisation a des effets à l’échelle nationale : Paris est la capitale et la première ville de France par son nombre d’habitants, son tourisme, son économie et sa culture. Cela crée des disparités entre Paris et le reste du territoire. C’est la primauté urbaine de Paris.",
+ "Un HUB connecté": "Paris est un HUB mondial et national, une mégapole connectée à toutes les échelles : HUB ferroviaire (nombreuses gares, dont les gares TGV reliées à la France et à l’Union européenne) et aérien (aéroports internationaux, comme CDG et Orly), réseau de transport, périphérique et autoroutes.",
+ "Un rayonnement mondial": "Sur le croquis « Paris, une ville mondiale qui renforce sa primauté par la mondialisation », le rayonnement est triple.\nPolitique : quartier des ministères, institutions, quartier des ambassades.\nÉconomique : axe des affaires, lieux de commandement économique.\nCulturel : Paris, ville de la « FW » (la Fashion Week †), principaux monuments et musées, universités, lieux ayant accueilli les JO de 2024.",
+ "Le « désert français »": "L’Île-de-France concentre 31 % de la richesse nationale et 4,5 % du PIB de l’Union européenne. M. Gravier (Jean-François Gravier, en 1947 †) a écrit « Paris et le désert français », un livre qui dénonce la disproportion entre la puissance de Paris et celle du reste du territoire."
 };
 var cl=document.getElementById('cl'),cr=document.getElementById('cr');
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
