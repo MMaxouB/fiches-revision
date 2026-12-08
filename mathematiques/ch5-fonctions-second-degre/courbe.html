@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Courbe d'une fonction du second degré</title>
+<style>
+:root{--ui:system-ui,-apple-system,"Segoe UI",sans-serif;--bg:#F4F6FB;--paper:#FFFFFF;--ink:#161C2D;--muted:#586380;--line:#D9DFEC;--soft:#EBEFF7;--grid:#E3E8F2;--c1:#2D5FA8;--c3:#1F7A5A;--c4:#B85A14;--c5:#B03A5E}
+@media (prefers-color-scheme:dark){:root{--bg:#131A2B;--paper:#1B2438;--ink:#ECEFF6;--muted:#9AA6BF;--line:#2A3650;--soft:#222D45;--grid:#232E47;--c1:#7FB2F0;--c3:#7FD0A8;--c4:#F2A56B;--c5:#E58FA9;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;padding:0 16px 32px;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ui);-webkit-text-size-adjust:100%}
+.pg{max-width:72rem;margin:0 auto}
+h1{font-size:1.35rem;line-height:1.25;margin:1rem 0 .2rem}
+.sub{margin:0 0 1rem;color:var(--muted)}
+.grid{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+h2{font-size:1rem;margin:0 0 .6rem}
+.eq{font-size:1.2rem;font-weight:700;margin:0 0 8px;overflow-x:auto;white-space:nowrap;color:var(--c1)}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.gr{stroke:var(--grid);stroke-width:1}
+.ax{stroke:var(--muted);stroke-width:1.6}
+.lbl{fill:var(--muted);font:12px var(--ui)}
+.curve{fill:none;stroke:var(--c1);stroke-width:3.2;stroke-linejoin:round}
+.sym{stroke:var(--c4);stroke-width:2;stroke-dasharray:7 6}
+.pt{stroke:var(--paper);stroke-width:2}
+.ptl{font:700 14px var(--ui);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;padding:0;list-style:none;font-size:.85rem;color:var(--muted)}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.leg .t{border-radius:0;height:3px;vertical-align:middle;width:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.pm{min-height:44px;font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.chip{padding:6px 12px;text-align:left;line-height:1.25}
+.chip small{display:block;color:var(--muted);font-size:.78rem}
+.chip[aria-pressed="true"]{border-color:var(--c1);box-shadow:inset 0 0 0 1px var(--c1)}
+.chip:focus-visible,.pm:focus-visible,input:focus-visible{outline:3px solid #F2C46B;outline-offset:2px}
+.sl{display:grid;grid-template-columns:4.6rem 44px minmax(0,1fr) 44px;gap:8px;align-items:center;margin:.35rem 0}
+.sl output{font-weight:700;white-space:nowrap}
+.pm{font-size:1.3rem;padding:0}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--c1);background:transparent}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.f{padding:.45rem 0;border-top:1px solid var(--line)}
+.f:first-child{border-top:0;padding-top:0}
+dt{font-size:.8rem;color:var(--muted)}
+dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;text-align:center;table-layout:fixed}
+th,td{border:1px solid var(--line);padding:.45rem .2rem}
+th{width:4rem;font-weight:700}
+.ar{font-size:1.6rem;line-height:1;color:var(--c1)}
+.note{margin:.7rem 0 0;font-size:.88rem;color:var(--muted)}
+.note b{color:var(--ink)}
+@media (min-width:900px){
+ .grid{grid-template-columns:minmax(0,1.25fr) minmax(20rem,1fr);align-items:start}
+ .fig{position:sticky;top:3.6rem}
+ .fig svg{max-height:calc(100vh - 11rem)}
+ .side{display:grid;gap:1rem;min-width:0}
+ h1{font-size:1.7rem}
+}
+@media (max-width:899px){.side{display:grid;gap:1rem;min-width:0}}
+@media (max-width:379px){.card{padding:10px}.sl{grid-template-columns:3.9rem 44px minmax(0,1fr) 44px;gap:5px}}
+/* graphique réduit (téléphone, cadre intégré) : textes agrandis car ils suivent l'échelle du dessin */
+@media (max-width:599px){.lbl{font-size:18px}.ptl{font-size:21px}}
+html.emb .lbl{font-size:17px}
+html.emb .ptl{font-size:20px}
+/* cadre intégré (Notion) : courbe à gauche à la hauteur du cadre, réglages à droite qui défilent */
+html.emb body{padding:8px;overflow:hidden;font-size:14px}
+html.emb h1,html.emb .sub,html.emb .back{display:none}
+@media (min-width:600px){
+ html.emb .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:calc(100vh - 16px)}
+ html.emb .fig{position:static;display:flex;flex-direction:column;height:100%;padding:10px;overflow:hidden}
+ html.emb .fig svg{flex:1;min-height:0;max-height:none}
+ html.emb .side{height:100%;overflow:auto;align-content:start}
+}
+@media (max-width:599px){html.emb body{overflow:auto}}
+</style>
+<style id="veilleuse">@font-face{font-family:Figtree;src:url(../../assets/figtree-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@media screen{:root{--ui:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;--display:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
+ --bg:#F4F6FB;--paper:#FFFFFF;--ink:#161C2D;--muted:#586380;--line:#D9DFEC;--soft:#EBEFF7;--grid:#E3E8F2;--core1:#17233D;--core2:#2D4A7A;
+ --c1:#2D5FA8;--c2:#5E4BB0;--c3:#1F7A5A;--c4:#B85A14;--c5:#B03A5E;--c6:#4E5A74;--c7:#8A6410;
+ --l1:#2D5FA8;--l2:#5E4BB0;--l3:#1F7A5A;--l4:#B85A14;--l5:#B03A5E;--l6:#4E5A74;--l7:#8A6410;
+ --fr:#2D5FA8;--eu:#5E4BB0;--gr:#1F7A5A;--rev:#B03A5E;--nat:#B85A14;--cul:#8A6410;
+ --r1:#2D5FA8;--r2:#1E4A8C;--r3:#B03A5E;--r4:#6B7A96;--band:rgba(176,58,94,.08);--ok:#E5F4EA;--okl:#1C7A3D}}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#131A2B;--paper:#1B2438;--ink:#ECEFF6;--muted:#9AA6BF;--line:#2A3650;--soft:#222D45;--grid:#232E47;--core1:#1E2A47;--core2:#33466E;
+ --l1:#7FB2F0;--l2:#B8A6F0;--l3:#7FD0A8;--l4:#F2A56B;--l5:#E58FA9;--l6:#A9B4CC;--l7:#E5C06B;
+ --fr:#7FB2F0;--eu:#B8A6F0;--gr:#7FD0A8;--rev:#E58FA9;--nat:#F2A56B;--cul:#E5C06B;
+ --r1:#4A7BE0;--r2:#2F5CBF;--r3:#D4455A;--r4:#6B7A96;--band:rgba(229,143,169,.1);--ok:#16301F;--okl:#6FD694;color-scheme:dark}}
+/* carte mentale : la disposition en bulles (noyau au centre, traits) a besoin de ~1650 px pour les branches à formules larges (arbre pondéré de Ch3). De 1100 à 1699 px (portables), deux colonnes de branches empilées sous le noyau : rien n'est tronqué ; dès 1700 px, bulles et traits, sur une carte plus large */
+@media screen and (min-width:1100px) and (max-width:1699px){
+svg.lines{display:none}
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.6rem;align-items:start}
+.core{grid-column:1/-1;order:-1;display:block;aspect-ratio:auto;border-radius:18px;padding:1.2rem 1.3rem;margin:0 0 1.8rem}
+.col{gap:1.8rem}
+.br,.col.r .br{flex-direction:column;align-items:stretch;gap:10px;margin:0}
+.hub{order:-1;width:auto;height:auto;border-radius:14px;display:block;text-align:left;padding:.7rem 1rem}
+.hub b{font-size:1.02rem}
+}
+@media screen and (min-width:1700px){.map{max-width:1640px}}
+/* « Pour bien comprendre » (sous la carte) : sur ordinateur, les groupes s'étalent sur la largeur, les explications en 2 ou 3 colonnes de cartes ; téléphone : une colonne */
+@media screen and (min-width:900px){
+.detail{max-width:84rem}
+.detail>p{max-width:46rem;font-size:1.05rem}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(22rem,1fr));gap:1rem 2.4rem;margin:0 0 2.4rem}
+.dg h3{grid-column:1/-1;margin:0}
+.dg article{margin:0}
+.dg article h4{font-size:1.08rem}
+.dg article p{font-size:1.02rem}
+}
+@media screen{body{margin:0;padding-top:0}
+.hub small,.core small,.dg h3 small,section.s>h2 small,.tag,.concl .h,.box h2,th{text-transform:none;letter-spacing:0}}
+.back{display:block;position:sticky;top:0;z-index:50;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) 1rem;padding:.7rem max(16px,env(safe-area-inset-left,0px));background:var(--paper,#1B2438);color:var(--ink,#ECEFF6);border-bottom:1px solid var(--line,#2A3650);font:600 .9rem var(--ui,system-ui),sans-serif;text-decoration:none}
+/* formule plus large que l'écran (320 px) : elle défile dans sa case au lieu d'élargir la page */
+@media screen{.fm,.leaf p,.dg p,.lv p{max-width:100%;overflow-x:auto;overflow-y:hidden}.leaf p math,.dg p math{padding:.2em 0}}
+.back:active{background:var(--soft,#222D45)}
+.back:focus-visible{outline:2px solid var(--ink,#F2C46B);outline-offset:-2px}
+</style>
+<style>@page{size:A4;margin:11mm}@page land{size:A4 landscape;margin:8mm}@page port{size:A4;margin:11mm}
+@media print{
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--paper:#fff;--ink:#111;--muted:#444;--line:#bbb;--soft:#f3f3f3;
+  --core1:#1b2a41;--core2:#27486b;--l1:#2f62c9;--l2:#7240c0;--l3:#0e7c77;--l4:#bf5b08;--l5:#c42f45;--l6:#566176;--l7:#94650f;color-scheme:light}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff!important;padding:0!important;font-size:10pt}
+.back,.ctl,svg.lines{display:none!important}
+.top{display:none!important}
+.map{page:land;display:grid!important;grid-template-columns:repeat(3,1fr);gap:7px 11px;max-width:none!important;align-items:start;font-size:9pt;zoom:.88}
+.col{display:contents!important}
+.core{grid-column:1/-1;order:-3;margin:0!important;padding:.45rem 1rem!important}
+.core h2{font-size:1.15rem!important;margin:.1rem 0!important}.core p{display:none!important}
+.br{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;margin:0!important;break-inside:avoid}
+.hub{order:-1;width:auto!important;height:auto!important;border-radius:10px!important;display:block!important;text-align:left!important;padding:.4rem .8rem!important}
+.lv{gap:6px!important}
+.leaf{break-inside:avoid;padding:.3rem .65rem .35rem!important}.leaf b{font-size:.9rem!important}.leaf p{font-size:.78rem!important;margin-top:.1rem!important}
+.rev .leaf p{display:block!important}
+.rev .leaf:not(.open) b::after{content:""!important}
+.detail{page:port;break-before:page;margin:0!important;max-width:none!important}
+.dg,.dg article{break-inside:avoid}
+.dg h3{break-after:avoid}
+.foot{page:port;margin-top:.8rem!important}
+}
+</style>
+<a class="back" href="./">‹ Retour à la fiche, Fonctions polynômes du second degré</a>
+<main class="pg">
+<h1>Courbe d'une fonction du second degré</h1>
+<p class="sub">Forme canonique f(x) = a(x − α)² + β : change a, α et β et regarde la parabole.</p>
+<div class="grid">
+ <section class="card fig">
+  <p class="eq" id="eq" aria-live="polite"></p>
+  <svg id="g" viewBox="0 0 480 480" role="img" aria-label="Parabole dans un repère"></svg>
+  <ul class="leg">
+   <li><i style="background:var(--c5)"></i>sommet S</li>
+   <li><i class="t" style="background:var(--c4)"></i>axe de symétrie</li>
+   <li><i style="background:var(--c3)"></i>coupe les axes</li>
+  </ul>
+ </section>
+ <div class="side">
+  <section class="card"><h2>Fonctions du cours</h2><div class="chips" id="pre"></div></section>
+  <section class="card"><h2>Régler la fonction</h2><div id="sliders"></div></section>
+  <section class="card"><h2>Ce que dit la courbe</h2><dl id="info"></dl></section>
+  <section class="card"><h2>Variations et extremum</h2><div id="var"></div>
+   <p class="note">Le signe de a décide : <b>a &gt; 0</b>, parabole tournée vers le haut, f décroît puis croît ; <b>a &lt; 0</b>, vers le bas, f croît puis décroît. L'extremum β est atteint en <b>x = α</b>.</p>
+   <p class="note"><b>À vérifier dans le cours :</b> la phrase « si a &lt; 0 » y donne les deux sens à l'envers (le tableau est juste), et l'extremum y est écrit « en x = 0 » au lieu de x = α.</p>
+  </section>
+ </div>
+</div>
+<noscript><p>La courbe demande que JavaScript soit activé.</p></noscript>
+</main>
+<script>
+var EMB=false;
+(function(){
+if(EMB||/[?&]emb\b/.test(location.search))document.documentElement.classList.add('emb');
+var M='−';
+var PRE=[
+ {n:'Exemple',d:'−2(x − 3)² + 1',a:-2,al:3,be:1},
+ {n:'Application 2',d:'0,5(x + 3)(x − 1)',a:0.5,al:-1,be:-2},
+ {n:'Application 3 (f)',d:'−2(x + 2)² + 1',a:-2,al:-2,be:1},
+ {n:'Application 3 (g)',d:'2x² − 2x + 3',a:2,al:0.5,be:2.5},
+ {n:'Application 4',d:'3x² − 6x + 1',a:3,al:1,be:-2}
+];
+var S=[{k:'a',n:'a',min:-4,max:4},{k:'al',n:'α',min:-5,max:5},{k:'be',n:'β',min:-6,max:6}];
+var P={a:-2,al:3,be:1};
+function num(v){if(v===0)v=0;return String(Math.round(v*1000)/1000).replace('.',',').replace('-',M)}
+function pgcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+/* fraction p/q écrite en décimal quand il est exact, sinon en fraction */
+function frac(p,q){if(q<0){p=-p;q=-q}var g=pgcd(p,q);p/=g;q/=g;var r=q;while(r%2===0)r/=2;while(r%5===0)r/=5;
+ return r===1?num(p/q):(p<0?M:'')+Math.abs(p)+'/'+q}
+/* racines de a(x-al)^2+be : al ± sqrt(-be/a) ; a, al, be sont des multiples de 0,5 */
+function racines(a,al,be){
+ var A=Math.round(2*a),B=Math.round(2*be),L=Math.round(2*al);
+ if(B===0)return {n:1,x:[al],t:[num(al)]};
+ if(-be/a<0)return {n:0,x:[],t:[]};
+ var n=-B*A,k=1,m=n,i;for(i=2;i*i<=m;i++){while(m%(i*i)===0){m/=i*i;k*=i}}
+ var d=Math.abs(A),r=Math.sqrt(-be/a),res={n:2,x:[al-r,al+r]};
+ if(m===1){res.t=[frac(L*d-2*k,2*d),frac(L*d+2*k,2*d)];res.exact=true;return res}
+ var g=pgcd(k,d),kk=k/g,dd=d/g,rad=(kk===1?'':kk)+'√'+m+(dd===1?'':'/'+dd);
+ res.t=al===0?[M+rad,rad]:[num(al)+' '+M+' '+rad,num(al)+' + '+rad];return res
+}
+function coef(a){return a===1?'':a===-1?M:num(a)}
+function par(al){return al===0?'x':'(x '+(al>0?M+' '+num(al):'+ '+num(-al))+')'}
+function plus(v){return v===0?'':(v>0?' + ':' '+M+' ')+num(Math.abs(v))}
+function canon(a,al,be){return coef(a)+par(al)+'²'+plus(be)}
+function dev(a,b,c){var s=coef(a)+'x²';if(b!==0)s+=(b>0?' + ':' '+M+' ')+(Math.abs(b)===1?'':num(Math.abs(b)))+'x';return s+plus(c)}
+function facteur(t,x){return x===0?'x':'(x '+(x>0?M+' '+t:'+ '+t.replace(M,''))+')'}
+function factorisee(a,al,R){
+ if(R.n===0)return 'aucune (Δ &lt; 0, pas de racine)';
+ if(R.n===1)return coef(a)+par(al)+'²';
+ if(R.exact){var u=facteur(R.t[0],R.x[0]),v=facteur(R.t[1],R.x[1]);if(R.x[1]===0){var w=u;u=v;v=w}return coef(a)+u+v}
+ return coef(a)+'(x '+M+' x₁)(x '+M+' x₂)'
+}
+var NS='http://www.w3.org/2000/svg',W=480,B=8,U=W/(2*B);
+function X(x){return (x+B)*U}function Y(y){return (B-y)*U}
+function el(t,at,txt){var e=document.createElementNS(NS,t),k;for(k in at)e.setAttribute(k,at[k]);if(txt!==undefined)e.textContent=txt;return e}
+function dessine(R,c){
+ var g=document.getElementById('g'),i;g.textContent='';
+ var cp=el('clipPath',{id:'cp'});cp.appendChild(el('rect',{x:0,y:0,width:W,height:W}));g.appendChild(cp);
+ for(i=-B;i<=B;i++){g.appendChild(el('line',{x1:X(i),y1:0,x2:X(i),y2:W,'class':'gr'}));g.appendChild(el('line',{x1:0,y1:Y(i),x2:W,y2:Y(i),'class':'gr'}))}
+ g.appendChild(el('line',{x1:0,y1:Y(0),x2:W,y2:Y(0),'class':'ax'}));g.appendChild(el('line',{x1:X(0),y1:0,x2:X(0),y2:W,'class':'ax'}));
+ for(i=-B+2;i<B;i+=2){if(!i)continue;g.appendChild(el('text',{x:X(i),y:Y(0)+15,'text-anchor':'middle','class':'lbl'},num(i)));
+  g.appendChild(el('text',{x:X(0)-6,y:Y(i)+4,'text-anchor':'end','class':'lbl'},num(i)))}
+ g.appendChild(el('text',{x:X(0)-6,y:Y(0)+15,'text-anchor':'end','class':'lbl'},'0'));
+ g.appendChild(el('line',{x1:X(P.al),y1:0,x2:X(P.al),y2:W,'class':'sym'}));
+ var d='',x,y;for(i=0;i<=640;i++){x=-B+i*(2*B)/640;y=P.a*(x-P.al)*(x-P.al)+P.be;y=Math.max(-3*B,Math.min(3*B,y));d+=(i?'L':'M')+X(x).toFixed(2)+' '+Y(y).toFixed(2)}
+ g.appendChild(el('path',{d:d,'class':'curve','clip-path':'url(#cp)'}));
+ function point(x,y,fill,r){if(Math.abs(x)<=B&&Math.abs(y)<=B)g.appendChild(el('circle',{cx:X(x),cy:Y(y),r:r,fill:fill,'class':'pt'}))}
+ R.x.forEach(function(x){point(x,0,'var(--c3)',5.5)});point(0,c,'var(--c3)',5.5);point(P.al,P.be,'var(--c5)',7);
+ var gauche=P.al>3,ly=Y(P.be)+(P.a<0?-12:24);ly=Math.max(16,Math.min(W-8,ly));
+ g.appendChild(el('text',{x:X(P.al)+(gauche?-10:10),y:ly,'text-anchor':gauche?'end':'start','class':'ptl',fill:'var(--c5)'},'S('+num(P.al)+' ; '+num(P.be)+')'));
+ var ay=P.a<0?W-10:18;
+ g.appendChild(el('text',{x:X(P.al)+(gauche?-8:8),y:ay,'text-anchor':gauche?'end':'start','class':'ptl',fill:'var(--c4)'},'x = '+num(P.al)));
+}
+function ligne(t,v){return '<div class="f"><dt>'+t+'</dt><dd>'+v+'</dd></div>'}
+function maj(){
+ var a=P.a,al=P.al,be=P.be,b=-2*a*al,c=a*al*al+be,D=b*b-4*a*c,R=racines(a,al,be);
+ document.getElementById('eq').textContent='f(x) = '+canon(a,al,be);
+ dessine(R,c);
+ var rac=R.n===0?'aucune : la courbe ne coupe pas l’axe des abscisses':R.n===1?'une seule : x₀ = '+R.t[0]:'x₁ = '+R.t[0]+' et x₂ = '+R.t[1];
+ document.getElementById('info').innerHTML=
+  ligne('Forme canonique','f(x) = '+canon(a,al,be))+
+  ligne('Forme développée','f(x) = '+dev(a,b,c))+
+  ligne('Forme factorisée',R.n===0?factorisee(a,al,R):'f(x) = '+factorisee(a,al,R))+
+  ligne('Sommet','S('+num(al)+' ; '+num(be)+')')+
+  ligne('Axe de symétrie','la droite x = '+num(al)+' (α = '+M+'b / 2a)')+
+  ligne('Parabole tournée vers',a>0?'le haut, car a > 0':'le bas, car a < 0')+
+  ligne('Coupe l’axe des ordonnées en','c = '+num(c))+
+  ligne('Discriminant','Δ = b² '+M+' 4ac = '+num(D))+
+  ligne('Racines',rac);
+ var h=a>0,f1=h?'↘':'↗',f2=h?'↗':'↘';
+ document.getElementById('var').innerHTML='<table><tr><th>x</th><td>−∞</td><td>'+num(al)+'</td><td>+∞</td></tr>'+
+  '<tr><th>f(x)</th><td class="ar" aria-label="'+(h?'décroissante':'croissante')+'">'+f1+'</td><td><b>'+num(be)+'</b></td><td class="ar" aria-label="'+(h?'croissante':'décroissante')+'">'+f2+'</td></tr></table>'+
+  '<p class="note">'+(h?'Minimum ':'Maximum ')+'<b>'+num(be)+'</b>, atteint en <b>x = '+num(al)+'</b>.</p>';
+ S.forEach(function(s){document.getElementById('r_'+s.k).value=P[s.k];document.getElementById('o_'+s.k).textContent=s.n+' = '+num(P[s.k])});
+ Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(c,i){var p=PRE[i];c.setAttribute('aria-pressed',p.a===a&&p.al===al&&p.be===be)});
+}
+function regle(s,v,sens){v=Math.max(s.min,Math.min(s.max,v));if(s.k==='a'&&v===0)v=sens<0?-0.5:0.5;P[s.k]=v;maj()}
+S.forEach(function(s){
+ var d=document.createElement('div');d.className='sl';
+ d.innerHTML='<output id="o_'+s.k+'" for="r_'+s.k+'"></output><button type="button" class="pm" aria-label="Diminuer '+s.n+'">−</button>'+
+  '<input type="range" id="r_'+s.k+'" min="'+s.min+'" max="'+s.max+'" step="0.5" aria-label="Valeur de '+s.n+'"><button type="button" class="pm" aria-label="Augmenter '+s.n+'">+</button>';
+ document.getElementById('sliders').appendChild(d);
+ var bt=d.querySelectorAll('button'),r=d.querySelector('input');
+ bt[0].onclick=function(){var v=P[s.k]-0.5;if(s.k==='a'&&v===0)v=-0.5;regle(s,v,-1)};
+ bt[1].onclick=function(){var v=P[s.k]+0.5;if(s.k==='a'&&v===0)v=0.5;regle(s,v,1)};
+ r.oninput=function(){var v=parseFloat(r.value);regle(s,v,v<P[s.k]?-1:1)};
+});
+PRE.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=p.n+'<small>'+p.d+'</small>';
+ b.onclick=function(){P={a:p.a,al:p.al,be:p.be};maj()};document.getElementById('pre').appendChild(b)});
+maj();
+window.__parabole={racines:racines,canon:canon,dev:dev,factorisee:factorisee,regler:function(a,al,be){P={a:a,al:al,be:be};maj()}};
+})();
+</script>
