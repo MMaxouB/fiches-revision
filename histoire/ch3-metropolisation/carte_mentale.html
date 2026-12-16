@@ -96,8 +96,8 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .emb .core h2{font-size:1.2rem;margin:.2rem 0 .3rem}
 .emb .core p{display:none}
 @media (min-width:620px){.emb .map{grid-template-columns:1fr 1fr}}
-.b8{--c:var(--c1);--cl:var(--l1)}.b9{--c:var(--c2);--cl:var(--l2)}.b10{--c:var(--c3);--cl:var(--l3)}
-:root{--l8:var(--l1);--l9:var(--l2);--l10:var(--l3)}
+.b8{--c:var(--c1);--cl:var(--l1)}.b9{--c:var(--c2);--cl:var(--l2)}.b10{--c:var(--c3);--cl:var(--l3)}.b11{--c:var(--c4);--cl:var(--l4)}
+:root{--l8:var(--l1);--l9:var(--l2);--l10:var(--l3);--l11:var(--l4)}
 </style>
 <style id="veilleuse">@font-face{font-family:Figtree;src:url(../../assets/figtree-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @media screen{:root{--ui:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;--display:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -316,7 +316,7 @@ var B=[
  },
  {
   "n": 6,
-  "side": "r",
+  "side": "l",
   "small": "I · C",
   "t": "Mégapoles et mégalopoles",
   "leaves": [
@@ -433,6 +433,30 @@ var B=[
     "L’Île-de-France pèse lourd : M. Gravier dénonce ce déséquilibre."
    ]
   ]
+ },
+ {
+  "n": 11,
+  "side": "r",
+  "small": "III · C",
+  "t": "Petites et moyennes villes",
+  "leaves": [
+   [
+    "Dernier échelon",
+    "Villes moyennes sous 200 000 habitants, petites sous 20 000."
+   ],
+   [
+    "Leur poids",
+    "En 2018 : 23 % de la population et 26 % des emplois."
+   ],
+   [
+    "Un déclin",
+    "Démographie et vieillissement : économie ralentie, moins d’attractivité."
+   ],
+   [
+    "Redynamiser le centre",
+    "Certaines villes mènent des politiques pour leur centre."
+   ]
+  ]
  }
 ];
 var DET={
@@ -468,14 +492,18 @@ var DET={
  "Lyon polycentrique": "Lyon est une métropole polycentrique, organisée autour de plusieurs pôles ou centralités. Les projets recomposent la ville pour améliorer le cadre de vie : végétalisation, essor des mobilités douces, mixité fonctionnelle et sociale.\nPart-Dieu (à l’est, 3ᵉ arrondissement) : quartier des affaires, sièges d’entreprises et banques, bureaux, auditorium et bibliothèque municipale ; agrandissement de la gare, pistes cyclables, parc ; gare TGV, métro, tram, bus, vélos : c’est un HUB.\nGratte-Ciel (est de Lyon) : locaux économiques, commerces, théâtre (TNP) ; doublement des établissements scolaires, création d’un gymnase ; tram T6, bus, pistes cyclables.\nConfluence (au centre, entre Rhône et Saône, Lyon 2) : 25 000 emplois, centre commercial, grandes entreprises, patinoire, musée, la Sucrière ; réhabilitation de friches industrielles ; Navigône, pôle multimodal, gare TGV.\nSur la carte « Lyon, une métropole en mutation » : ville centre, banlieue, espace périurbain, espace rural sous influence, vallée de la chimie et principaux axes de transport ; étalement urbain (périurbanisation) et nouvelles centralités, la Part-Dieu comme HUB, la Presqu’île et Confluence comme nouveau cœur de ville festif et commercial, des pôles économiques et les aéroports ; quartiers aisés, quartiers populaires et gentrification.",
  "Villes fragmentées": "Les métropoles sont des villes fragmentées, avec une séparation spatiale importante entre les classes sociales. Des inégalités socio-spatiales s’opèrent partout dans le monde, à Dubaï par exemple.",
  "Gentrification": "La gentrification est une forme d’embourgeoisement d’un espace populaire, qui passe par la transformation de l’habitat, des commerces et de l’espace public. C’est un processus d’appropriation d’un espace populaire par des groupes sociaux généralement issus de classes supérieures.",
- "Une France urbaine": "En France, plus de 9 habitants sur 10 vivent dans une aire urbaine.",
+ "Une France urbaine": "En France, plus de 9 habitants sur 10 vivent dans une aire urbaine.\nLe fond de carte collé dans le cours nomme ces villes : Dunkerque, Lille, Caen, Le Havre, Rouen, Paris, Brest, Rennes, Tours, Orléans, Nancy, Strasbourg, Nantes, Dijon, Clermont-Ferrand, Lyon, Grenoble, Saint-Étienne, Bordeaux, Montpellier, Toulouse, Aix-Marseille, Toulon, Nice.",
  "Les dix premières": "Les 10 principales aires urbaines concentrent 36 % de la population française.",
  "Décentralisation": "Le rayonnement des métropoles françaises est renforcé par les lois de décentralisation (1982). La décentralisation est un processus de transfert des pouvoirs et des compétences de l’État aux collectivités territoriales, sur l’éducation et l’aménagement des territoires.",
  "Des dynamiques inégales": "Les dynamiques de la métropolisation sont inégales en France : elles sont surtout concentrées au Sud et à l’Ouest. Les métropoles du Nord et de l’Est sont moins attractives.",
  "Première ville de France": "La métropolisation a des effets à l’échelle nationale : Paris est la capitale et la première ville de France par son nombre d’habitants, son tourisme, son économie et sa culture. Cela crée des disparités entre Paris et le reste du territoire. C’est la primauté urbaine de Paris.",
  "Un HUB connecté": "Paris est un HUB mondial et national, une mégapole connectée à toutes les échelles : HUB ferroviaire (nombreuses gares, dont les gares TGV reliées à la France et à l’Union européenne) et aérien (aéroports internationaux, comme CDG et Orly), réseau de transport, périphérique et autoroutes.",
  "Un rayonnement mondial": "Sur le croquis « Paris, une ville mondiale qui renforce sa primauté par la mondialisation », le rayonnement est triple.\nPolitique : quartier des ministères, institutions, quartier des ambassades.\nÉconomique : axe des affaires, lieux de commandement économique.\nCulturel : Paris, ville de la « FW » (la Fashion Week †), principaux monuments et musées, universités, lieux ayant accueilli les JO de 2024.",
- "Le « désert français »": "L’Île-de-France concentre 31 % de la richesse nationale et 4,5 % du PIB de l’Union européenne. M. Gravier (Jean-François Gravier, en 1947 †) a écrit « Paris et le désert français », un livre qui dénonce la disproportion entre la puissance de Paris et celle du reste du territoire."
+ "Le « désert français »": "L’Île-de-France concentre 31 % de la richesse nationale et 4,5 % du PIB de l’Union européenne. M. Gravier (Jean-François Gravier, en 1947 †) a écrit « Paris et le désert français », un livre qui dénonce la disproportion entre la puissance de Paris et celle du reste du territoire.",
+ "Dernier échelon": "Les petites et moyennes villes sont le dernier échelon de la hiérarchie urbaine : sous 200 000 habitants pour les villes moyennes et sous 20 000 pour les petites.\nLe cours cite Vincent Noyoux, « l’endotisme plutôt que l’exotisme » (s’intéresser à ce qui est proche †), à propos des villes incomprises, les villes en décroissance, qui ne font pas rêver.",
+ "Leur poids": "En 2018, les petites et moyennes villes représentent 23 % de la population et 26 % des emplois.",
+ "Un déclin": "Ces villes subissent un déclin démographique et un vieillissement de la population, qui entraînent un ralentissement de l’économie et une baisse d’attractivité.",
+ "Redynamiser le centre": "Certaines villes essaient de redynamiser leur centre avec des politiques. Le cours s’arrête là, sans nommer ces politiques.\nPar exemple, les programmes nationaux « Action cœur de ville » (2018, villes moyennes) et « Petites villes de demain » (2020) †."
 };
 var cl=document.getElementById('cl'),cr=document.getElementById('cr');
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
