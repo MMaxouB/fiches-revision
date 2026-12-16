@@ -1,0 +1,159 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dom Juan : les personnages</title><style>
+:root{--ui:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--display:var(--ui);
+  --bg:#F4F6FB;--paper:#FFFFFF;--ink:#161C2D;--muted:#586380;--line:#D9DFEC;--soft:#EBEFF7;
+  --c1:#2D5FA8;--c2:#5E4BB0;--c3:#1F7A5A;--c4:#B85A14;--c5:#B03A5E;--c6:#4E5A74;--c7:#8A6410;
+  --l1:#2D5FA8;--l2:#5E4BB0;--l3:#1F7A5A;--l4:#B85A14;--l5:#B03A5E;--l6:#4E5A74;--l7:#8A6410}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#131A2B;--paper:#1B2438;--ink:#ECEFF6;--muted:#9AA6BF;--line:#2A3650;--soft:#222D45;
+  --l1:#7FB2F0;--l2:#B8A6F0;--l3:#7FD0A8;--l4:#F2A56B;--l5:#E58FA9;--l6:#A9B4CC;--l7:#E5C06B;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);line-height:1.55;overflow-wrap:break-word;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:1.2rem 3rem}
+.wrap{max-width:72rem;margin:0 auto}
+h1{font:600 clamp(1.5rem,6vw,2.2rem)/1.15 var(--display);letter-spacing:-.01em;margin:0 0 .35rem;text-wrap:balance}
+h2{font:600 1.25rem/1.25 var(--display);margin:0 0 .7rem;text-wrap:balance}
+h3{font:600 1.08rem/1.3 var(--display);margin:0 0 .35rem}
+h4{font:600 .98rem/1.35 var(--display);margin:.8rem 0 .2rem}
+p{margin:0 0 .7rem}
+a{color:inherit}
+.lead{color:var(--muted);max-width:46rem;margin:0 0 1.3rem}
+.layout{display:block}
+nav.toc{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.5rem}
+nav.toc a{display:flex;align-items:center;min-height:44px;padding:.35rem .85rem;border:1px solid var(--line);border-radius:999px;
+  background:var(--paper);text-decoration:none;font-size:.92rem;font-weight:600}
+nav.toc a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+nav.toc .grp{flex-basis:100%;font-weight:600;color:var(--muted);font-size:.9rem;margin-top:.35rem}
+nav.toc a.num-s{justify-content:center;min-width:3.4rem;padding:.35rem .5rem}
+nav.toc .long{display:none}
+main{min-width:0;max-width:54rem}
+section,article.card{scroll-margin-top:4rem}
+section.bloc{margin:0 0 2.1rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;margin:0 0 .9rem}
+.card>:last-child{margin-bottom:0}
+.k{border-left:5px solid var(--k)}
+h2.acte{background:var(--k);color:#fff;border-radius:10px;padding:.6rem .95rem}
+p.sous{color:var(--muted);margin:-.3rem 0 .9rem}
+.num{color:var(--t);font-weight:700}
+.meta{color:var(--muted);font-size:.9rem;margin:0 0 .7rem}
+.meta b{color:var(--ink);font-weight:600}
+.comp{background:var(--soft);border-radius:9px;padding:.65rem .85rem;margin:.3rem 0 .7rem}
+.comp b.lab{display:block;color:var(--t);font-weight:600;margin-bottom:.15rem}
+.comp p{margin:0}
+figure.q{margin:.6rem 0 .2rem;padding:0 0 0 .85rem;border-left:3px solid var(--t,var(--line))}
+figure.q blockquote{margin:0;font-style:italic}
+figure.q .ref{display:block;font-size:.85rem;color:var(--muted);margin-top:.2rem}
+figure.q .ref b{color:var(--ink);font-weight:600}
+ul,ol{margin:0 0 .7rem;padding-left:1.2rem}
+li{margin:.25rem 0}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:.6rem .75rem;border-top:1px solid var(--line)}
+thead th{background:var(--soft);font-size:.88rem;font-weight:600;border-top:0}
+tbody th{font-weight:600;width:11rem}
+tbody tr:first-child>*{border-top:0}
+.tbl{margin:0 0 .9rem}
+.grid{display:grid;grid-template-columns:1fr;gap:.9rem;align-items:start}
+.grid>.card{margin:0}
+.liens{list-style:none;padding:0;display:grid;grid-template-columns:1fr;gap:.5rem}
+.liens li{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:.5rem .75rem}
+.liens span{color:var(--muted)}
+.qui{list-style:none;padding:0;display:grid;grid-template-columns:1fr;gap:.5rem}
+.qui li{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:.5rem .75rem}
+.qui b{display:block;font-weight:600}
+dl{margin:0}
+dl div{padding:.5rem 0;border-top:1px solid var(--line)}
+dl div:first-child{border-top:0}
+dt{font-weight:600}
+dd{margin:0}
+.warn{border-left:5px solid var(--l4)}
+.foot{color:var(--muted);font-size:.9rem;margin-top:1.8rem;max-width:46rem}
+@media (max-width:719px){
+  table.rep,table.rep tbody,table.rep tr,table.rep td,table.rep th{display:block;width:auto}
+  table.rep thead{display:none}
+  table.rep{border:0;background:transparent;border-radius:0;overflow:visible}
+  table.rep tr{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:0 0 .65rem;padding:.35rem 0}
+  table.rep td,table.rep th{border:0;padding:.25rem .85rem}
+  table.rep td[data-l]::before{content:attr(data-l);display:block;color:var(--muted);font-size:.82rem;font-weight:600}
+}
+@media (min-width:720px){.liens,.qui{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px){
+  .layout{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:2.6rem;align-items:start}
+  nav.toc{position:sticky;top:3.9rem;max-height:calc(100vh - 5rem);overflow:auto;flex-direction:column;flex-wrap:nowrap;gap:.15rem;margin:0}
+  nav.toc a{min-height:36px;border:0;border-radius:9px;background:transparent;font-weight:400;font-size:.95rem;padding:.3rem .65rem}
+  nav.toc a:hover{background:var(--soft)}
+  nav.toc .grp{flex-basis:auto;padding:0 .65rem;margin-top:.8rem}
+  nav.toc a.num-s{justify-content:flex-start;padding:.3rem .65rem}
+  nav.toc .long{display:inline}
+  .grid.deux{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1280px){html{font-size:106.25%}}
+@media (min-width:1700px){html{font-size:112.5%}}
+</style>
+<style id="veilleuse">@font-face{font-family:Figtree;src:url(../../assets/figtree-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@media screen{:root{--ui:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;--display:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
+ --bg:#F4F6FB;--paper:#FFFFFF;--ink:#161C2D;--muted:#586380;--line:#D9DFEC;--soft:#EBEFF7;--grid:#E3E8F2;--core1:#17233D;--core2:#2D4A7A;
+ --c1:#2D5FA8;--c2:#5E4BB0;--c3:#1F7A5A;--c4:#B85A14;--c5:#B03A5E;--c6:#4E5A74;--c7:#8A6410;
+ --l1:#2D5FA8;--l2:#5E4BB0;--l3:#1F7A5A;--l4:#B85A14;--l5:#B03A5E;--l6:#4E5A74;--l7:#8A6410;
+ --fr:#2D5FA8;--eu:#5E4BB0;--gr:#1F7A5A;--rev:#B03A5E;--nat:#B85A14;--cul:#8A6410;
+ --r1:#2D5FA8;--r2:#1E4A8C;--r3:#B03A5E;--r4:#6B7A96;--band:rgba(176,58,94,.08);--ok:#E5F4EA;--okl:#1C7A3D}}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#131A2B;--paper:#1B2438;--ink:#ECEFF6;--muted:#9AA6BF;--line:#2A3650;--soft:#222D45;--grid:#232E47;--core1:#1E2A47;--core2:#33466E;
+ --l1:#7FB2F0;--l2:#B8A6F0;--l3:#7FD0A8;--l4:#F2A56B;--l5:#E58FA9;--l6:#A9B4CC;--l7:#E5C06B;
+ --fr:#7FB2F0;--eu:#B8A6F0;--gr:#7FD0A8;--rev:#E58FA9;--nat:#F2A56B;--cul:#E5C06B;
+ --r1:#4A7BE0;--r2:#2F5CBF;--r3:#D4455A;--r4:#6B7A96;--band:rgba(229,143,169,.1);--ok:#16301F;--okl:#6FD694;color-scheme:dark}}
+/* carte mentale : la disposition en bulles (noyau au centre, traits) a besoin de ~1650 px pour les branches à formules larges (arbre pondéré de Ch3). De 1100 à 1699 px (portables), deux colonnes de branches empilées sous le noyau : rien n'est tronqué ; dès 1700 px, bulles et traits, sur une carte plus large */
+@media screen and (min-width:1100px) and (max-width:1699px){
+svg.lines{display:none}
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.6rem;align-items:start}
+.core{grid-column:1/-1;order:-1;display:block;aspect-ratio:auto;border-radius:18px;padding:1.2rem 1.3rem;margin:0 0 1.8rem}
+.col{gap:1.8rem}
+.br,.col.r .br{flex-direction:column;align-items:stretch;gap:10px;margin:0}
+.hub{order:-1;width:auto;height:auto;border-radius:14px;display:block;text-align:left;padding:.7rem 1rem}
+.hub b{font-size:1.02rem}
+}
+@media screen and (min-width:1700px){.map{max-width:1640px}}
+/* « Pour bien comprendre » (sous la carte) : sur ordinateur, les groupes s'étalent sur la largeur, les explications en 2 ou 3 colonnes de cartes ; téléphone : une colonne */
+@media screen and (min-width:900px){
+.detail{max-width:84rem}
+.detail>p{max-width:46rem;font-size:1.05rem}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(22rem,1fr));gap:1rem 2.4rem;margin:0 0 2.4rem}
+.dg h3{grid-column:1/-1;margin:0}
+.dg article{margin:0}
+.dg article h4{font-size:1.08rem}
+.dg article p{font-size:1.02rem}
+}
+@media screen{body{margin:0;padding-top:0}
+.hub small,.core small,.dg h3 small,section.s>h2 small,.tag,.concl .h,.box h2,th{text-transform:none;letter-spacing:0}}
+.back{display:block;position:sticky;top:0;z-index:50;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) 1rem;padding:.7rem max(16px,env(safe-area-inset-left,0px));background:var(--paper,#1B2438);color:var(--ink,#ECEFF6);border-bottom:1px solid var(--line,#2A3650);font:600 .9rem var(--ui,system-ui),sans-serif;text-decoration:none}
+/* formule plus large que l'écran (320 px) : elle défile dans sa case au lieu d'élargir la page */
+@media screen{.fm,.leaf p,.dg p,.lv p{max-width:100%;overflow-x:auto;overflow-y:hidden}.leaf p math,.dg p math{padding:.2em 0}}
+.back:active{background:var(--soft,#222D45)}
+.back:focus-visible{outline:2px solid var(--ink,#F2C46B);outline-offset:-2px}
+</style>
+<style>@page{size:A4;margin:11mm}@page land{size:A4 landscape;margin:8mm}@page port{size:A4;margin:11mm}
+@media print{
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--paper:#fff;--ink:#111;--muted:#444;--line:#bbb;--soft:#f3f3f3;
+  --core1:#1b2a41;--core2:#27486b;--l1:#2f62c9;--l2:#7240c0;--l3:#0e7c77;--l4:#bf5b08;--l5:#c42f45;--l6:#566176;--l7:#94650f;color-scheme:light}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff!important;padding:0!important;font-size:10pt}
+.back,.ctl,svg.lines{display:none!important}
+.top{display:none!important}
+.map{page:land;display:grid!important;grid-template-columns:repeat(3,1fr);gap:7px 11px;max-width:none!important;align-items:start;font-size:9pt;zoom:.88}
+.col{display:contents!important}
+.core{grid-column:1/-1;order:-3;margin:0!important;padding:.45rem 1rem!important}
+.core h2{font-size:1.15rem!important;margin:.1rem 0!important}.core p{display:none!important}
+.br{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;margin:0!important;break-inside:avoid}
+.hub{order:-1;width:auto!important;height:auto!important;border-radius:10px!important;display:block!important;text-align:left!important;padding:.4rem .8rem!important}
+.lv{gap:6px!important}
+.leaf{break-inside:avoid;padding:.3rem .65rem .35rem!important}.leaf b{font-size:.9rem!important}.leaf p{font-size:.78rem!important;margin-top:.1rem!important}
+.rev .leaf p{display:block!important}
+.rev .leaf:not(.open) b::after{content:""!important}
+.detail{page:port;break-before:page;margin:0!important;max-width:none!important}
+.dg,.dg article{break-inside:avoid}
+.dg h3{break-after:avoid}
+.foot{page:port;margin-top:.8rem!important}
+}
+</style>
+<a class="back" href="./">‹ Retour à la fiche, Dom Juan</a></head><body><div class="wrap"><header><h1>Les personnages †</h1><p class="lead">Qui ils sont, ce qu’ils veulent, comment ils changent, dans quelles scènes on les voit.</p></header><div class="layout"><nav class="toc" aria-label="Sommaire"><a href="#liens">Qui est lié à qui ?</a><span class="grp">Le maître et le valet</span><a href="#p-dom-juan">Dom Juan</a><a href="#p-sganarelle">Sganarelle</a><span class="grp">Ceux qui demandent des comptes</span><a href="#p-done-elvire">Done Elvire</a><a href="#p-dom-louis">Dom Louis</a><a href="#p-dom-carlos">Dom Carlos</a><span class="grp">Les gens du peuple</span><a href="#p-charlotte-mathurine-et-pierrot">Charlotte, Mathurine et Pierrot</a><a href="#p-le-pauvre">Le Pauvre</a><a href="#p-m-dimanche">M. Dimanche</a><span class="grp">Le surnaturel</span><a href="#p-la-statue-du-commandeur">La Statue du Commandeur</a><span class="grp">Et aussi</span><a href="#autres">Les autres figures</a></nav><main><section class="bloc" id="liens"><h2>Qui est lié à qui ?</h2><ul class="liens"><li><strong>Sganarelle</strong> <span>valet de</span> <strong>Dom Juan</strong></li><li><strong>Dom Juan</strong> <span>époux (infidèle) de</span> <strong>Done Elvire</strong></li><li><strong>Dom Louis</strong> <span>père de</span> <strong>Dom Juan</strong></li><li><strong>Dom Carlos et Dom Alonse</strong> <span>frères de</span> <strong>Done Elvire</strong></li><li><strong>Dom Juan</strong> <span>sauve des brigands</span> <strong>Dom Carlos</strong></li><li><strong>Pierrot</strong> <span>fiancé de</span> <strong>Charlotte</strong></li><li><strong>Pierrot</strong> <span>sauve de la noyade</span> <strong>Dom Juan</strong></li><li><strong>Dom Juan</strong> <span>promet le mariage à</span> <strong>Charlotte et Mathurine</strong></li><li><strong>M. Dimanche</strong> <span>créancier de</span> <strong>Dom Juan</strong></li><li><strong>Dom Juan</strong> <span>a tué</span> <strong>le Commandeur</strong></li><li><strong>Gusman</strong> <span>écuyer de</span> <strong>Done Elvire</strong></li></ul></section><section class="bloc"><h2 class="acte" style="--k:var(--c1)">Le maître et le valet</h2><p class="sous">Dom Juan et Sganarelle : presque toujours ensemble.</p><div class="grid deux"><article class="card k" id="p-dom-juan" style="--k:var(--c1);--t:var(--l1)"><h3>Dom Juan</h3><p class="meta">Jeune noble, fils de Dom Louis</p><h4>Qui est-il ?</h4><p>Un grand seigneur qui a enlevé Elvire d’un couvent, l’a épousée et la quitte. Il a tué le Commandeur six mois plus tôt et a obtenu sa grâce.</p><h4>Caractère</h4><p>Brillant parleur, séducteur, moqueur, incrédule, insolent avec son père. Mais il est aussi <strong>courageux</strong> : il se porte au secours d’un inconnu et ne tremble pas devant la statue.</p><h4>Ce qu’il veut</h4><p>Conquérir sans jamais s’attacher, ne rien devoir à personne, ni fidélité, ni argent, ni repentir.</p><h4>Évolution</h4><p>Il ne change pas : de l’inconstance (I) au blasphème (III), à l’insulte au père (IV), à l’hypocrisie (V). Il refuse de se repentir jusqu’à la mort.</p><h4>Ses scènes</h4><p>Presque toutes les scènes, sauf I.1 et II.1</p><h4>Ses mots</h4><figure class="q"><blockquote>« je me sens un cœur à aimer toute la terre »</blockquote><span class="ref"><b>Dom Juan</b>, Acte I, scène 2</span></figure><figure class="q"><blockquote>« Je crois que deux et deux sont quatre, Sganarelle, et que quatre et quatre sont huit. »</blockquote><span class="ref"><b>Dom Juan</b>, Acte III, scène 1</span></figure><figure class="q"><blockquote>« il ne sera pas dit, quoi qu’il arrive, que je sois capable de me repentir. »</blockquote><span class="ref"><b>Dom Juan</b>, Acte V, scène 5</span></figure></article><article class="card k" id="p-sganarelle" style="--k:var(--c1);--t:var(--l1)"><h3>Sganarelle</h3><p class="meta">Le valet (rôle joué par Molière)</p><h4>Qui est-il ?</h4><p>Le serviteur de Dom Juan, toujours à ses côtés. Il ouvre et ferme la pièce.</p><h4>Caractère</h4><p>Bavard, peureux, gourmand, intéressé, croyant et superstitieux (il croit au moine bourru). Il raisonne avec beaucoup de bonne volonté et peu de logique.</p><h4>Ce qu’il veut</h4><p>Voir son maître se corriger, sans risquer sa peau ni ses gages.</p><h4>Évolution</h4><p>Il passe son temps à critiquer puis à céder ; il n’ose tout dire qu’à V.2, et finit sur ses gages.</p><h4>Ses scènes</h4><p>Toute la pièce, sauf II.1</p><h4>Ses mots</h4><figure class="q"><blockquote>« un grand seigneur méchant homme est une terrible chose »</blockquote><span class="ref"><b>Sganarelle</b>, Acte I, scène 1</span></figure><figure class="q"><blockquote>« ce monde que nous voyons n’est pas un champignon qui soit venu tout seul en une nuit. »</blockquote><span class="ref"><b>Sganarelle</b>, Acte III, scène 1</span></figure><figure class="q"><blockquote>« tout le monde est content ; il n’y a que moi seul de malheureux. »</blockquote><span class="ref"><b>Sganarelle</b>, Acte V, scène 6</span></figure></article></div></section><section class="bloc"><h2 class="acte" style="--k:var(--c5)">Ceux qui demandent des comptes</h2><p class="sous">Elvire, ses frères, Dom Louis.</p><div class="grid deux"><article class="card k" id="p-done-elvire" style="--k:var(--c5);--t:var(--l5)"><h3>Done Elvire</h3><p class="meta">L’épouse abandonnée</p><h4>Qui est-elle ?</h4><p>Une jeune noble sortie du couvent pour suivre Dom Juan.</p><h4>Caractère</h4><p>Lucide, fière, puis d’une grande douceur. Elle sait manier l’ironie et ne se laisse pas prendre deux fois.</p><h4>Ce qu’elle veut</h4><p>D’abord des explications et une vengeance ; ensuite le salut de Dom Juan.</p><h4>Évolution</h4><p>De la colère (I.3) à la pénitence (IV.6) : elle retourne au couvent.</p><h4>Ses scènes</h4><p>I.3, IV.6</p><h4>Ses mots</h4><figure class="q"><blockquote>« le ciel te punira, perfide, de l’outrage que tu me fais »</blockquote><span class="ref"><b>Done Elvire</b>, Acte I, scène 3</span></figure><figure class="q"><blockquote>« ou pour l’amour de vous, ou pour l’amour de moi. »</blockquote><span class="ref"><b>Done Elvire</b>, Acte IV, scène 6</span></figure></article><article class="card k" id="p-dom-louis" style="--k:var(--c5);--t:var(--l5)"><h3>Dom Louis</h3><p class="meta">Le père</p><h4>Qui est-il ?</h4><p>Un gentilhomme âgé, attaché à l’honneur de son nom.</p><h4>Caractère</h4><p>Grave, digne, sévère, mais prêt à pardonner au premier signe de repentir.</p><h4>Ce qu’il veut</h4><p>Que son fils soit digne de ses ancêtres.</p><h4>Évolution</h4><p>De la malédiction (IV.4) à la joie trompée (V.1).</p><h4>Ses scènes</h4><p>IV.4, V.1</p><h4>Ses mots</h4><figure class="q"><blockquote>« la vertu est le premier titre de noblesse »</blockquote><span class="ref"><b>Dom Louis</b>, Acte IV, scène 4</span></figure><figure class="q"><blockquote>« un gentilhomme qui vit mal est un monstre dans la nature »</blockquote><span class="ref"><b>Dom Louis</b>, Acte IV, scène 4</span></figure></article><article class="card k" id="p-dom-carlos" style="--k:var(--c5);--t:var(--l5)"><h3>Dom Carlos</h3><p class="meta">Frère d’Elvire</p><h4>Qui est-il ?</h4><p>Le gentilhomme que Dom Juan sauve sans savoir qui il est.</p><h4>Caractère</h4><p>Mesuré, loyal, reconnaissant, mais ferme sur l’honneur ; son frère Dom Alonse est emporté.</p><h4>Ce qu’il veut</h4><p>Réparer l’offense faite à sa sœur, si possible sans violence.</p><h4>Évolution</h4><p>Il accorde un délai, puis repart décidé à retrouver Dom Juan.</p><h4>Ses scènes</h4><p>III.3, III.4, V.3</p><h4>Ses mots</h4></article></div></section><section class="bloc"><h2 class="acte" style="--k:var(--c4)">Les gens du peuple</h2><p class="sous">Paysans, pauvre, marchand : ceux que Dom Juan utilise ou défie.</p><div class="grid deux"><article class="card k" id="p-charlotte-mathurine-et-pierrot" style="--k:var(--c4);--t:var(--l4)"><h3>Charlotte, Mathurine et Pierrot</h3><p class="meta">Les paysans</p><h4>Qui sont-ils ?</h4><p>Des paysans du bord de mer, qui parlent en patois. Pierrot est fiancé à Charlotte et a sauvé Dom Juan.</p><h4>Caractère</h4><p>Charlotte est coquette et méfiante à la fois ; Mathurine est jalouse ; Pierrot est jaloux, naïf et courageux en paroles.</p><h4>Leur rôle</h4><p>Ils montrent le pouvoir d’un noble sur des gens simples : promesses aux filles, coups au garçon.</p><h4>Ses scènes</h4><p>II.1 à II.5</p><h4>Ses mots</h4></article><article class="card k" id="p-le-pauvre" style="--k:var(--c4);--t:var(--l4)"><h3>Le Pauvre</h3><p class="meta">Un mendiant de la forêt</p><h4>Qui est-il ?</h4><p>Un homme retiré seul dans un bois depuis dix ans, qui prie pour ceux qui lui donnent.</p><h4>Caractère</h4><p>Simple et ferme : il préfère la faim au blasphème.</p><h4>Son rôle</h4><p>Il est le seul à tenir tête à Dom Juan par un acte, et non par des discours.</p><h4>Ses scènes</h4><p>III.2</p><h4>Ses mots</h4><figure class="q"><blockquote>« j’aime mieux mourir de faim. »</blockquote><span class="ref"><b>Le Pauvre</b>, Acte III, scène 2</span></figure></article><article class="card k" id="p-m-dimanche" style="--k:var(--c4);--t:var(--l4)"><h3>M. Dimanche</h3><p class="meta">Le créancier</p><h4>Qui est-il ?</h4><p>Un marchand à qui Dom Juan (et Sganarelle) doivent de l’argent.</p><h4>Caractère</h4><p>Timide, flatté par les politesses, incapable de réclamer son dû.</p><h4>Son rôle</h4><p>Un bourgeois joué par un noble : la scène est restée célèbre.</p><h4>Ses scènes</h4><p>IV.3</p><h4>Ses mots</h4></article></div></section><section class="bloc"><h2 class="acte" style="--k:var(--c3)">Le surnaturel</h2><p class="sous">La statue et le spectre.</p><div class="grid"><article class="card k" id="p-la-statue-du-commandeur" style="--k:var(--c3);--t:var(--l3)"><h3>La Statue du Commandeur</h3><p class="meta">La justice du Ciel</p><h4>Qui est-ce ?</h4><p>La statue placée sur le tombeau de l’homme que Dom Juan a tué.</p><h4>Comment agit-elle ?</h4><p>Elle parle très peu : un signe de tête, quelques phrases, une main tendue.</p><h4>Son rôle</h4><p>Elle punit là où tous les discours ont échoué.</p><h4>Ses scènes</h4><p>III.5, IV.8, V.6</p><h4>Ses mots</h4><figure class="q"><blockquote>« l’endurcissement au péché traîne une mort funeste »</blockquote><span class="ref"><b>La Statue</b>, Acte V, scène 6</span></figure></article></div></section><section class="bloc" id="autres"><h2>Les autres figures</h2><div class="card"><dl><div><dt>Gusman</dt><dd>Écuyer d’Elvire : c’est à lui que Sganarelle fait le portrait de son maître (I.1).</dd></div><div><dt>La Ramée</dt><dd>Il prévient Dom Juan que des cavaliers le cherchent (II.5).</dd></div><div><dt>La Violette et Ragotin</dt><dd>Les valets de la maison (acte IV).</dd></div><div><dt>Dom Alonse</dt><dd>Frère d’Elvire, partisan de la vengeance immédiate (III.4).</dd></div><div><dt>Le spectre</dt><dd>Une femme voilée qui devient le Temps avec sa faux (V.5).</dd></div></dl></div></section><p class="foot">† = ce qui ne vient pas du cours (texte de la pièce et sources indiquées dans « L’essentiel »).</p></main></div></div></body></html>
